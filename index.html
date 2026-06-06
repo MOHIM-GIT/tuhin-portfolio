@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuhin Das | Co-Founder, Pharmacy Innovator & Creator</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Official portfolio of Tuhin Das - Co-Founder of Pharma Plus, pharmacy innovator, video editor, and digital content creator driving health tech and creative innovation.">
+  <meta name="keywords" content="Tuhin Das, Pharma Plus, Pharmacy, MAKAUT, Birbhum Pharmacy, Video Editor, Content Creator, Entrepreneur, Portfolio, 3D Portfolio">
+  <meta name="author" content="Tuhin Das">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tuhin Das | Co-Founder, Pharmacy Innovator & Creator">
+  <meta property="og:description" content="Discover the intersection of healthcare technology and digital creativity. Explore the portfolio of Tuhin Das.">
+  <meta property="og:image" content="assets/profile.jpg">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Tuhin Das | Co-Founder, Pharmacy Innovator & Creator">
+  <meta property="twitter:description" content="Discover the intersection of healthcare technology and digital creativity. Explore the portfolio of Tuhin Das.">
+  <meta property="twitter:image" content="assets/profile.jpg">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              bg: '#030303',
+              card: 'rgba(10, 10, 15, 0.45)',
+              border: 'rgba(255, 255, 255, 0.05)',
+            },
+            accent: {
+              blue: '#8b0000',   /* Deep Red */
+              purple: '#b8001c', /* Crimson */
+              cyan: '#ff003c',   /* Neon Red */
+            }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Local Custom CSS -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- FontAwesome & Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+</head>
+<body class="bg-[#030303] text-gray-200 antialiased overflow-x-hidden">
+
+  <!-- Error Logger for Headless Testing -->
+  <div id="debug-error-out" style="display:none;"></div>
+  <script>
+    window.onerror = function(msg, url, line) {
+      const dbg = document.getElementById("debug-error-out");
+      if (dbg) {
+        dbg.style.display = "block";
+        dbg.innerText += msg + " (Line: " + line + ")\n";
+      }
+    };
+  </script>
+
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-[3px] bg-white/5 z-50 pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-accent-cyan to-accent-purple shadow-[0_0_10px_#ff003c]"></div>
+  </div>
+
+  <!-- --- PRELOADER --- -->
+  <div id="preloader">
+    <div class="flex flex-col items-center">
+      <!-- Glow background -->
+      <div class="absolute w-80 h-80 rounded-full bg-accent-blue/10 filter blur-3xl -z-10"></div>
+      
+      <!-- Spinner/Logo -->
+      <div class="relative w-20 h-20 mb-6">
+        <div class="absolute inset-0 rounded-full border-2 border-white/5"></div>
+        <div class="absolute inset-0 rounded-full border-t-2 border-r-2 border-accent-cyan animate-spin"></div>
+        <div class="absolute inset-2 rounded-full border-b-2 border-l-2 border-accent-purple animate-pulse"></div>
+      </div>
+      
+      <!-- Status Text -->
+      <h2 class="text-2xl font-bold tracking-widest text-outfit gradient-text text-center select-none uppercase">
+        Tuhin Das
+      </h2>
+      <p id="loader-quotes" class="text-[10px] tracking-[0.25em] text-cyan-400/70 mt-2 font-mono h-5 select-none text-center">
+        INITIALIZING DIGITAL SPACE...
+      </p>
+      
+      <!-- Progress counter -->
+      <div class="text-4xl font-extrabold text-white mt-4 font-mono select-none" id="loader-percentage">00%</div>
+      
+      <!-- Bar -->
+      <div class="loader-bar">
+        <div class="loader-bar-fill" id="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- THREE.JS BACKGROUND CANVAS --- -->
+  <div id="bg-canvas"></div>
+
+  <!-- Ambient background image mesh (ultra right-side mixmatch watermark) -->
+  <div class="fixed inset-0 w-full h-full -z-20 pointer-events-none overflow-hidden">
+    <!-- Large portrait image pinned to the right side - bg-contain ensures full face is seen clearly -->
+    <div id="bg-watermark" class="absolute top-[10vh] right-[5vw] w-[40vw] h-[80vh] bg-contain bg-no-repeat bg-right-center opacity-70 filter saturate-110 contrast-105 brightness-135 transition-transform duration-300 ease-out" style="background-image: url('assets/profile.jpg');"></div>
+    <!-- Fade overlay to blend image into the black background on the left and bottom -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#030303] via-[#030303]/35 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#030303]/15 via-transparent to-[#030303]/90"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_right,transparent_45%,#030303_95%)]"></div>
+    <!-- Deep red overlay glow -->
+    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-[#8b0000]/10 to-[#ff003c]/25 mix-blend-color-dodge opacity-50"></div>
+  </div>
+
+  <!-- Ambient background glow orbs -->
+  <div class="glow-orb w-[40vw] h-[40vw] bg-accent-blue top-[10vh] left-[-10vw]"></div>
+  <div class="glow-orb w-[45vw] h-[45vw] bg-accent-purple top-[40vh] right-[-15vw] animation-delay-3000"></div>
+  <div class="glow-orb w-[35vw] h-[35vw] bg-accent-cyan bottom-[10vh] left-[20vw] animation-delay-7000"></div>
+
+  <!-- --- HEADER / NAVIGATION --- -->
+  <header class="fixed top-0 left-0 w-full z-40 bg-transparent transition-all duration-300 py-5 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="text-2xl font-extrabold text-outfit tracking-wide flex items-center gap-2 group">
+        <span class="bg-gradient-to-r from-accent-cyan to-accent-blue w-8 h-8 rounded-lg flex items-center justify-center text-black font-black text-sm transition-transform duration-300 group-hover:rotate-12">
+          TD
+        </span>
+        <span class="hidden sm:inline-block text-white font-bold group-hover:text-accent-cyan transition-colors duration-300">
+          TUHIN<span class="text-accent-cyan">DAS</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#pharma-plus" class="nav-link">Pharma Plus</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#creator" class="nav-link">Creator Space</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="#contact" class="btn-premium btn-secondary-glow px-5 py-2.5 text-xs tracking-wider uppercase">
+          Collaborate
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden p-2 glass-panel flex items-center justify-center" aria-label="Toggle Navigation Menu">
+        <svg class="w-6 h-6 text-white menu-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-x-4 top-24 glass-panel flex-col p-6 items-center gap-5 z-50 animate-fade-in border border-white/10">
+      <a href="#" class="mobile-nav-link text-white font-semibold text-lg py-2">Home</a>
+      <a href="#about" class="mobile-nav-link text-white font-semibold text-lg py-2">About</a>
+      <a href="#education" class="mobile-nav-link text-white font-semibold text-lg py-2">Education</a>
+      <a href="#pharma-plus" class="mobile-nav-link text-white font-semibold text-lg py-2">Pharma Plus</a>
+      <a href="#services" class="mobile-nav-link text-white font-semibold text-lg py-2">Services</a>
+      <a href="#creator" class="mobile-nav-link text-white font-semibold text-lg py-2">Creator Space</a>
+      <a href="#contact" class="mobile-nav-link text-white font-semibold text-lg py-2">Contact</a>
+      <a href="#contact" class="btn-premium btn-primary-glow px-8 py-3 text-sm mt-2 w-full text-center">
+        Let's Connect
+      </a>
+    </div>
+  </header>
+
+  <!-- --- HERO SECTION --- -->
+  <section id="hero" class="min-h-screen flex items-center justify-center pt-28 pb-16 px-6 lg:px-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- Text Area -->
+      <div class="lg:col-span-8 flex flex-col justify-center text-left z-10">
+        
+        <!-- Welcome Pill -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-accent-blue/30 bg-accent-blue/10 w-fit mb-6 hero-reveal-1">
+          <span class="w-2 h-2 rounded-full bg-accent-cyan animate-pulse"></span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400 font-mono">Pharmacy & Digital Creator</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-outfit tracking-tight text-white mb-4 hero-reveal-1 leading-none">
+          TUHIN <span class="gradient-text">DAS</span>
+        </h1>
+        
+        <!-- Roles subtitle -->
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-300 mb-6 hero-reveal-2 tracking-wide font-sans flex flex-wrap gap-2 items-center">
+          <span>Co-Founder</span> • <span>Creator</span> • <span>Pharmacy Innovator</span> • <span>Digital Professional</span>
+        </h2>
+
+        <!-- Motivation quote box -->
+        <div class="relative glass-panel p-6 border-l-4 border-accent-cyan mb-8 hero-reveal-2 max-w-2xl bg-white/[0.02]">
+          <i data-lucide="quote" class="absolute top-3 right-4 w-12 h-12 text-white/5 pointer-events-none"></i>
+          <p class="text-gray-300 italic font-sans leading-relaxed text-base sm:text-lg">
+            "Success is not built in comfort. It is forged through discipline, consistency, and the courage to create impact where others see obstacles."
+          </p>
+        </div>
+
+        <!-- Paragraph Description -->
+        <p class="text-gray-400 text-sm sm:text-base mb-8 max-w-xl hero-reveal-3 leading-relaxed">
+          Co-Founder of Pharma Plus, Content Creator, Brand Promoter, Video Editor, Productivity Enthusiast, and Healthcare Innovator dedicated to improving lives through technology, healthcare, and digital excellence.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 items-center mb-8 hero-reveal-buttons">
+          <a href="#services" class="btn-premium btn-primary-glow px-8 py-4 text-sm tracking-wider uppercase">
+            View Portfolio <i data-lucide="arrow-right" class="w-4 h-4 ml-2 inline-block"></i>
+          </a>
+          <a href="#contact" class="btn-premium btn-secondary-glow px-8 py-4 text-sm tracking-wider uppercase">
+            Connect With Me
+          </a>
+          <a href="https://mohim-git.github.io/Pharma/" target="_blank" rel="noopener" class="text-sm font-semibold text-accent-cyan hover:text-white transition-colors flex items-center gap-1 group py-2 font-mono">
+            Pharma Plus Site <i data-lucide="external-link" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+          </a>
+        </div>
+
+        <!-- Social Icons Row -->
+        <div class="flex items-center gap-5 hero-reveal-socials border-t border-white/5 pt-6 max-w-xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-gray-500 font-mono">Network:</span>
+          
+          <a href="https://www.instagram.com/myself.tuhin_official" target="_blank" rel="noopener" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-pink-500 hover:border-pink-500/30 hover:shadow-lg hover:shadow-pink-500/10 transition-all duration-300" aria-label="Tuhin Das Instagram Profile">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          
+          <a href="https://www.linkedin.com/in/tuhin-das-43036b403" target="_blank" rel="noopener" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-400/30 hover:shadow-lg hover:shadow-blue-400/10 transition-all duration-300" aria-label="Tuhin Das LinkedIn Profile">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          
+          <a href="https://youtube.com/@unmaskd.youtube" target="_blank" rel="noopener" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500/30 hover:shadow-lg hover:shadow-red-500/10 transition-all duration-300" aria-label="Tuhin Das YouTube Channel">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- ABOUT SECTION --- -->
+  <section id="about" class="py-24 px-6 lg:px-12 relative">
+    <div class="max-w-7xl mx-auto w-full">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col mb-16" id="about-heading">
+        <span class="text-accent-cyan text-sm font-bold tracking-widest uppercase font-mono mb-2">01 // Executive Bio</span>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white text-outfit">About Tuhin Das</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-accent-cyan to-accent-blue mt-4 rounded"></div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        
+        <!-- Narrative Card -->
+        <div class="lg:col-span-8 flex flex-col justify-between glass-panel p-8 md:p-10 border border-white/5 bg-white/[0.01] about-fade-card tilt-effect relative overflow-hidden">
+          <div class="card-reflection absolute inset-0 bg-white/20 filter blur-xl opacity-0 rounded-full pointer-events-none w-32 h-32"></div>
+          
+          <div class="space-y-6 z-10">
+            <div class="flex items-center gap-4 text-accent-cyan">
+              <i data-lucide="dna" class="w-8 h-8"></i>
+              <span class="text-xs tracking-wider uppercase font-bold font-mono">Blending Healthcare & Digital Systems</span>
+            </div>
+            
+            <p class="text-white text-lg sm:text-xl font-medium leading-relaxed">
+              Tuhin Das is a passionate healthcare professional, entrepreneur, and digital creator committed to blending healthcare, technology, and creativity into meaningful impact.
+            </p>
+            
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+              With excellent academic achievements and a strong commitment to continuous growth, he focuses on building innovative solutions that improve accessibility, affordability, and awareness in healthcare.
+            </p>
+
+            <div class="pt-4 border-t border-white/5">
+              <p class="text-xs text-gray-500 font-mono uppercase tracking-widest mb-4">
+                His journey is driven by a simple belief:
+              </p>
+              <div class="relative p-6 sm:p-8 border-l-4 border-accent-cyan bg-white/[0.02] rounded-r-2xl">
+                <i data-lucide="quote" class="absolute top-4 right-6 w-16 h-16 text-white/[0.02] pointer-events-none"></i>
+                <p class="text-lg sm:text-xl italic font-sans text-white leading-relaxed">
+                  "Every challenge carries an opportunity to create value for others."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 border-t border-white/5 pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 z-10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-accent-purple/20 flex items-center justify-center text-accent-purple">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 font-mono uppercase">Key Philosophy</p>
+                <p class="text-sm font-bold text-white">Create Value Out Of Obstacles</p>
+              </div>
+            </div>
+            
+            <!-- Link/Action -->
+            <a href="#services" class="text-sm font-bold text-accent-cyan hover:text-white transition-colors flex items-center gap-2 group font-mono">
+              Explore Offerings <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Identity Summary Cards (Right Column) -->
+        <div class="lg:col-span-4 flex flex-col gap-6 justify-between">
+          
+          <!-- Focus Area 1: Healthcare Tech -->
+          <div class="glass-panel glass-panel-glow-cyan p-6 border border-white/5 bg-white/[0.01] hover:border-accent-cyan/25 transition-all flex items-center gap-4 about-fade-card">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-accent-cyan flex-shrink-0">
+              <i data-lucide="shield-plus" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Healthcare Tech</h4>
+              <p class="text-gray-400 text-xs mt-1 leading-normal">Building digital access and pharmaceutical structures.</p>
+            </div>
+          </div>
+
+          <!-- Focus Area 2: Creative Media -->
+          <div class="glass-panel glass-panel-glow-purple p-6 border border-white/5 bg-white/[0.01] hover:border-accent-purple/25 transition-all flex items-center gap-4 about-fade-card">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-accent-purple flex-shrink-0">
+              <i data-lucide="video" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Creative Media</h4>
+              <p class="text-gray-400 text-xs mt-1 leading-normal">High-end editing and brand strategies.</p>
+            </div>
+          </div>
+
+          <!-- Focus Area 3: Startup Leadership -->
+          <div class="glass-panel glass-panel-glow-cyan p-6 border border-white/5 bg-white/[0.01] hover:border-accent-cyan/25 transition-all flex items-center gap-4 about-fade-card">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-accent-cyan flex-shrink-0">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Startup Leadership</h4>
+              <p class="text-gray-400 text-xs mt-1 leading-normal">Co-Founder of the Pharma Plus health hub.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- EDUCATION SECTION --- -->
+  <section id="education" class="py-24 px-6 lg:px-12 relative overflow-hidden bg-white/[0.01]">
+    <!-- Vector shapes -->
+    <div class="absolute -right-[20vw] top-[20vh] w-[40vw] h-[40vw] rounded-full bg-accent-blue/5 filter blur-3xl -z-10 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto w-full">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col mb-16 text-center items-center">
+        <span class="text-accent-cyan text-sm font-bold tracking-widest uppercase font-mono mb-2">02 // Academic Excellence</span>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white text-outfit">Education & Milestones</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-accent-cyan to-accent-blue mt-4 rounded"></div>
+      </div>
+
+      <!-- Timeline and Stats Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch mt-12">
+        
+        <!-- Left Side: 3D Timeline -->
+        <div class="lg:col-span-7 relative pl-8 sm:pl-10 space-y-12">
+          
+          <!-- Timeline line -->
+          <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-[2px] bg-gradient-to-b from-accent-cyan via-accent-blue to-accent-purple/20"></div>
+
+          <!-- Card 1: Birbhum Pharmacy School -->
+          <div class="relative timeline-card">
+            <!-- Timeline dot indicator -->
+            <div class="absolute -left-[29px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-accent-cyan border-2 border-black timeline-dot z-10"></div>
+            
+            <!-- Content card -->
+            <div class="glass-panel p-6 sm:p-8 border border-white/5 bg-white/[0.01] hover:border-accent-cyan/25 transition-all">
+              <span class="px-3 py-1 rounded-full text-[10px] font-bold font-mono tracking-widest bg-cyan-400/10 text-cyan-400 border border-cyan-400/25 mb-4 inline-block uppercase">Birbhum Pharmacy School</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Pharmacy Education & Clinical Foundations</h3>
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                Completed professional pharmacy education, demonstrating excellent academic performance. Developed robust practical competencies in pharmaceutical chemistry, pharmacology, healthcare therapeutics, and patient care systems.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: MAKAUT -->
+          <div class="relative timeline-card">
+            <!-- Timeline dot indicator -->
+            <div class="absolute -left-[29px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-accent-blue border-2 border-black timeline-dot z-10"></div>
+            
+            <!-- Content card -->
+            <div class="glass-panel p-6 sm:p-8 border border-white/5 bg-white/[0.01] hover:border-accent-blue/25 transition-all">
+              <span class="px-3 py-1 rounded-full text-[10px] font-bold font-mono tracking-widest bg-blue-400/10 text-blue-400 border border-blue-400/25 mb-4 inline-block uppercase">MAKAUT</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Advanced Pharmacy & Higher Education</h3>
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                Advanced higher education focused on professional excellence, technological innovations in pharmacy, research methodologies, healthcare leadership, and creating real-world societal impact.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Stats Panel & Counters -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6" id="achievements">
+          
+          <div class="glass-panel p-8 border border-white/5 bg-white/[0.01] flex-1 flex flex-col justify-center text-center sm:text-left">
+            <h3 class="text-2xl font-bold text-white mb-6 font-display flex items-center gap-2 justify-center sm:justify-start">
+              <i data-lucide="medal" class="w-6 h-6 text-accent-cyan"></i> Key Milestones
+            </h3>
+            
+            <!-- Counter Item 1 -->
+            <div class="mb-6 pb-6 border-b border-white/5">
+              <span class="text-gray-400 text-xs font-mono uppercase tracking-widest block mb-1">Academic Performance</span>
+              <div class="text-5xl font-black text-white font-display counter-val" data-target="9" data-suffix=".2 CGPA">0.0 CGPA</div>
+              <p class="text-gray-500 text-xs mt-1">Excellent academic standing and practical laboratory excellence.</p>
+            </div>
+
+            <!-- Counter Item 2 -->
+            <div class="mb-6 pb-6 border-b border-white/5">
+              <span class="text-gray-400 text-xs font-mono uppercase tracking-widest block mb-1">Projects Completed</span>
+              <div class="text-5xl font-black text-white font-display counter-val" data-target="45" data-suffix="+">0+</div>
+              <p class="text-gray-500 text-xs mt-1">Pharmacy case studies, digital media edits, and startup products.</p>
+            </div>
+
+            <!-- Counter Item 3 -->
+            <div>
+              <span class="text-gray-400 text-xs font-mono uppercase tracking-widest block mb-1">Professional Collaborations</span>
+              <div class="text-5xl font-black text-white font-display counter-val" data-target="30" data-suffix="+">0+</div>
+              <p class="text-gray-500 text-xs mt-1">Collaborative operations with healthcare creators, brands, and startups.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- PHARMA PLUS SECTION --- -->
+  <section id="pharma-plus" class="py-24 px-6 lg:px-12 relative">
+    <div class="max-w-7xl mx-auto w-full">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col mb-16">
+        <span class="text-accent-cyan text-sm font-bold tracking-widest uppercase font-mono mb-2">03 // Startup Venture</span>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white text-outfit">Pharma Plus</h2>
+        <p class="text-gray-400 text-lg font-sans mt-2">Your All-In-One Health Hub</p>
+        <div class="h-1 w-20 bg-gradient-to-r from-accent-cyan to-accent-blue mt-4 rounded"></div>
+      </div>
+
+      <!-- Showcase Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Mockup Column (Left) -->
+        <div class="lg:col-span-7 relative z-10" id="pharma-plus-mockup">
+          
+          <!-- Decorative Floating Icons -->
+          <div class="absolute -top-8 left-10 w-12 h-12 bg-[#050505] rounded-full border border-white/10 flex items-center justify-center animate-bounce duration-3000">
+            <i data-lucide="pill" class="w-6 h-6 text-accent-cyan"></i>
+          </div>
+          <div class="absolute bottom-12 -right-6 w-14 h-14 bg-[#050505] rounded-full border border-white/10 flex items-center justify-center animate-bounce duration-2000">
+            <i data-lucide="stethoscope" class="w-6 h-6 text-accent-purple"></i>
+          </div>
+
+          <!-- Chrome Frame Mockup -->
+          <div class="relative rounded-2xl border border-white/10 bg-[#08080a] shadow-2xl overflow-hidden">
+            <!-- Window header -->
+            <div class="bg-white/5 px-4 py-3 border-b border-white/5 flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+              <div class="bg-[#030303] text-[10px] text-gray-500 font-mono py-1 px-4 rounded-md mx-auto w-3/5 text-center flex items-center justify-center gap-1">
+                <i data-lucide="lock" class="w-3 h-3"></i> mohim-git.github.io/Pharma
+              </div>
+            </div>
+            
+            <!-- Dashboard Mockup Image/Content -->
+            <div class="aspect-video relative overflow-hidden bg-[#0a0a0f] p-6 flex flex-col justify-between">
+              
+              <!-- Simulated Content header -->
+              <div class="flex justify-between items-center">
+                <div class="text-white font-extrabold text-sm tracking-widest flex items-center gap-1 font-display">
+                  <span class="bg-cyan-500 w-4 h-4 rounded flex items-center justify-center text-[10px] text-black">P</span> PHARMA PLUS
+                </div>
+                <div class="flex gap-3 text-[10px] text-gray-400">
+                  <span>Home</span>
+                  <span>Medicines</span>
+                  <span>Consultation</span>
+                  <span class="text-accent-cyan font-bold">Wellness Hub</span>
+                </div>
+              </div>
+
+              <!-- Main Hero graphic -->
+              <div class="my-6 text-center max-w-md mx-auto space-y-2">
+                <span class="px-2 py-0.5 rounded text-[8px] font-mono tracking-widest bg-cyan-400/20 text-cyan-400 font-bold glow-tag-cyan uppercase">Now Live</span>
+                <h4 class="text-xl sm:text-2xl font-black text-white font-display">Where Health Meets Happiness.</h4>
+                <p class="text-[10px] text-gray-400 leading-normal">
+                  Expert consultations, genuine prescriptions, daily wellness essentials, and rewards programs.
+                </p>
+              </div>
+
+              <!-- Simulated App layout grids -->
+              <div class="grid grid-cols-3 gap-3">
+                <div class="glass-panel p-3 border border-white/5 text-center space-y-1 bg-white/[0.01]">
+                  <i data-lucide="activity" class="w-4 h-4 text-accent-cyan mx-auto"></i>
+                  <p class="text-[9px] font-bold text-white">Lowest Cost</p>
+                  <p class="text-[7px] text-gray-500">Guaranteed savings</p>
+                </div>
+                <div class="glass-panel p-3 border border-white/5 text-center space-y-1 bg-white/[0.01]">
+                  <i data-lucide="user-check" class="w-4 h-4 text-accent-purple mx-auto"></i>
+                  <p class="text-[9px] font-bold text-white">Doctor Call</p>
+                  <p class="text-[7px] text-gray-500">Expert reviews</p>
+                </div>
+                <div class="glass-panel p-3 border border-white/5 text-center space-y-1 bg-white/[0.01]">
+                  <i data-lucide="package" class="w-4 h-4 text-accent-cyan mx-auto"></i>
+                  <p class="text-[9px] font-bold text-white">Genuine meds</p>
+                  <p class="text-[7px] text-gray-500">100% verified</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Column (Right) -->
+        <div class="lg:col-span-5 space-y-8 z-10">
+          
+          <div class="space-y-4">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-display">Revolutionizing Digital Healthcare Delivery</h3>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+              At **Pharma Plus**, we believe premium healthcare should be affordable, accessible, and rewarding. We are building digital pathways that integrate distribution channels, client consultations, and verified supply chains.
+            </p>
+          </div>
+
+          <!-- Features Lists -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="pharma-plus-features-grid">
+            
+            <div class="flex items-start gap-3 pharma-plus-feature">
+              <span class="p-1 rounded bg-cyan-400/10 text-cyan-400 mt-1 flex-shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </span>
+              <div>
+                <h5 class="text-sm font-bold text-white">Lowest Medicine Costs</h5>
+                <p class="text-xs text-gray-500">Uncompromised savings for patients.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 pharma-plus-feature">
+              <span class="p-1 rounded bg-purple-400/10 text-purple-400 mt-1 flex-shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </span>
+              <div>
+                <h5 class="text-sm font-bold text-white">Expert Doctor Consult</h5>
+                <p class="text-xs text-gray-500">Immediate access to certified advice.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 pharma-plus-feature">
+              <span class="p-1 rounded bg-purple-400/10 text-purple-400 mt-1 flex-shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </span>
+              <div>
+                <h5 class="text-sm font-bold text-white">Genuine Products</h5>
+                <p class="text-xs text-gray-500">100% sourced and certified.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 pharma-plus-feature">
+              <span class="p-1 rounded bg-cyan-400/10 text-cyan-400 mt-1 flex-shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </span>
+              <div>
+                <h5 class="text-sm font-bold text-white">Gifts & Rewards</h5>
+                <p class="text-xs text-gray-500">Earn value with every subscription.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Call to action button -->
+          <div class="pt-4 border-t border-white/5 flex flex-col sm:flex-row sm:items-center gap-6">
+            <a href="https://mohim-git.github.io/Pharma/" target="_blank" rel="noopener" class="btn-premium btn-primary-glow px-6 py-3.5 text-xs tracking-wider uppercase font-semibold">
+              Explore Live Hub <i data-lucide="external-link" class="w-4 h-4 ml-2 inline-block"></i>
+            </a>
+            <div class="text-xs text-gray-400 leading-normal max-w-[200px]">
+              "Where Health Meets Happiness."
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- SERVICES SECTION --- -->
+  <section id="services" class="py-24 px-6 lg:px-12 relative bg-white/[0.01]">
+    <div class="max-w-7xl mx-auto w-full">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col mb-16 text-center items-center">
+        <span class="text-accent-cyan text-sm font-bold tracking-widest uppercase font-mono mb-2">04 // Custom Offerings</span>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white text-outfit">Scope of Services</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-accent-cyan to-accent-blue mt-4 rounded"></div>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Service 1: Video Editing -->
+        <div class="service-card cursor-pointer">
+          <div class="glass-panel p-8 border border-white/5 bg-white/[0.01] hover:border-accent-purple/35 transition-all relative overflow-hidden h-full flex flex-col justify-between tilt-effect">
+            <div class="card-reflection absolute inset-0 bg-white/20 filter blur-xl opacity-0 rounded-full pointer-events-none w-32 h-32"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-accent-purple mb-6">
+                <i data-lucide="video" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white font-display">Video Editing</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Professional post-production, color grading, motion graphics, and sound design tailored for digital creators, premium brands, and enterprise advertising.
+              </p>
+            </div>
+            <span class="text-accent-purple text-xs font-bold font-mono tracking-widest block mt-8 uppercase">01 // CREATIVE MEDIA</span>
+          </div>
+        </div>
+
+        <!-- Service 2: Brand Promotion -->
+        <div class="service-card cursor-pointer">
+          <div class="glass-panel p-8 border border-white/5 bg-white/[0.01] hover:border-accent-blue/35 transition-all relative overflow-hidden h-full flex flex-col justify-between tilt-effect">
+            <div class="card-reflection absolute inset-0 bg-white/20 filter blur-xl opacity-0 rounded-full pointer-events-none w-32 h-32"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-accent-blue mb-6">
+                <i data-lucide="trending-up" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white font-display">Brand Promotion</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Social media organic growth hacking, structured audience targeting, brand identity building, and digital marketing strategies that deliver measurable results.
+              </p>
+            </div>
+            <span class="text-accent-blue text-xs font-bold font-mono tracking-widest block mt-8 uppercase">02 // STRATEGY</span>
+          </div>
+        </div>
+
+        <!-- Service 3: Content Creation -->
+        <div class="service-card cursor-pointer">
+          <div class="glass-panel p-8 border border-white/5 bg-white/[0.01] hover:border-accent-cyan/35 transition-all relative overflow-hidden h-full flex flex-col justify-between tilt-effect">
+            <div class="card-reflection absolute inset-0 bg-white/20 filter blur-xl opacity-0 rounded-full pointer-events-none w-32 h-32"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-accent-cyan mb-6">
+                <i data-lucide="pen-tool" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white font-display">Content Creation</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Producing captivating scripts, graphics, short-form reels, and long-form education scripts designed to boost audience engagement and conversion.
+              </p>
+            </div>
+            <span class="text-accent-cyan text-xs font-bold font-mono tracking-widest block mt-8 uppercase">03 // PRODUCTION</span>
+          </div>
+        </div>
+
+        <!-- Service 4: Productivity Consulting -->
+        <div class="service-card cursor-pointer">
+          <div class="glass-panel p-8 border border-white/5 bg-white/[0.01] hover:border-accent-cyan/35 transition-all relative overflow-hidden h-full flex flex-col justify-between tilt-effect">
+            <div class="card-reflection absolute inset-0 bg-white/20 filter blur-xl opacity-0 rounded-full pointer-events-none w-32 h-32"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-accent-cyan mb-6">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white font-display">Productivity Consulting</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Streamlining business operations, implementing Notion/Trello dashboards, automating repetitive task pipelines, and optimization of creator workflows.
+              </p>
+            </div>
+            <span class="text-accent-cyan text-xs font-bold font-mono tracking-widest block mt-8 uppercase">04 // OPTIMIZATION</span>
+          </div>
+        </div>
+
+        <!-- Service 5: Data Management -->
+        <div class="service-card cursor-pointer">
+          <div class="glass-panel p-8 border border-white/5 bg-white/[0.01] hover:border-accent-blue/35 transition-all relative overflow-hidden h-full flex flex-col justify-between tilt-effect">
+            <div class="card-reflection absolute inset-0 bg-white/20 filter blur-xl opacity-0 rounded-full pointer-events-none w-32 h-32"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-accent-blue mb-6">
+                <i data-lucide="database" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white font-display">Data Management</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Secure information indexing, spreadsheet optimizations, data mining, record organization, and clean data pipelines for business intelligence.
+              </p>
+            </div>
+            <span class="text-accent-blue text-xs font-bold font-mono tracking-widest block mt-8 uppercase">05 // DATA SYSTEMS</span>
+          </div>
+        </div>
+
+        <!-- Service 6: Pharmacy Collaboration -->
+        <div class="service-card cursor-pointer">
+          <div class="glass-panel p-8 border border-white/5 bg-white/[0.01] hover:border-accent-purple/35 transition-all relative overflow-hidden h-full flex flex-col justify-between tilt-effect">
+            <div class="card-reflection absolute inset-0 bg-white/20 filter blur-xl opacity-0 rounded-full pointer-events-none w-32 h-32"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-accent-purple mb-6">
+                <i data-lucide="handshake" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white font-display">Healthcare Partnership</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Strategic B2B partnerships for retail pharmacies, clinical distributors, pharmaceutical wholesalers, and healthcare product manufacturers.
+              </p>
+            </div>
+            <span class="text-accent-purple text-xs font-bold font-mono tracking-widest block mt-8 uppercase">06 // COLLABORATIONS</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- COLLABORATION BADGES SECTION --- -->
+  <section id="collaboration" class="py-20 px-6 lg:px-12 relative">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="glass-panel p-8 md:p-12 border border-white/5 bg-gradient-to-r from-accent-blue/5 via-[#030303] to-accent-cyan/5 rounded-3xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-6 space-y-4">
+            <span class="px-3 py-1 rounded-full text-[10px] font-bold font-mono tracking-widest bg-cyan-400/10 text-cyan-400 border border-cyan-400/25 inline-block uppercase">Open for Opportunities</span>
+            <h3 class="text-3xl sm:text-4xl font-extrabold text-white text-outfit">Open to Collaborate</h3>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+              Seeking collaborative opportunities with startups, medical networks, and creative teams to build high-converting content and healthcare technology infrastructures.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-wrap gap-3 justify-center lg:justify-end">
+            <!-- Badges -->
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Video Editing</span>
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Content Creation</span>
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Social Media Promotion</span>
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Productivity Solutions</span>
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Data Management</span>
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Healthcare Innovation</span>
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Pharmacy Business Dev</span>
+            <span class="px-4 py-2 text-xs font-bold font-mono badge-glow rounded-xl text-gray-300">Brand Building</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- YOUTUBE SECTION --- -->
+  <section id="creator" class="py-24 px-6 lg:px-12 relative bg-white/[0.01] overflow-hidden">
+    <!-- Circle vector background -->
+    <div class="absolute top-[20%] left-[-10%] w-[350px] h-[350px] rounded-full bg-red-500/5 filter blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto w-full">
+      
+      <!-- Title -->
+      <div class="flex flex-col mb-16 text-center items-center">
+        <span class="text-accent-cyan text-sm font-bold tracking-widest uppercase font-mono mb-2">05 // Creator Workspace</span>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white text-outfit">YouTube & Content Stats</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-accent-cyan to-accent-blue mt-4 rounded"></div>
+      </div>
+
+      <!-- Creator Dashboard Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch" id="youtube-dashboard">
+        
+        <!-- Dashboard Left Panel: Channel Statistics -->
+        <div class="lg:col-span-5 glass-panel p-8 border border-white/5 bg-[#07070a]/70 flex flex-col justify-between relative overflow-hidden">
+          <!-- Youtube Brand Watermark -->
+          <div class="absolute -top-10 -right-10 w-40 h-40 opacity-5 pointer-events-none">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full text-red-500"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.516 3.545 12 3.545 12 3.545s-7.516 0-9.387.507A3.003 3.003 0 0 0 .502 6.163C0 8.07 0 12 0 12s0 3.93.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.386.507 9.386.507s7.516 0 9.387-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.93 24 12 24 12s0-3.93-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </div>
+
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 border border-red-500/20">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-white text-base font-display">Unmasked YouTube</h4>
+                  <p class="text-xs text-gray-500">@unmaskd.youtube</p>
+                </div>
+              </div>
+              <a href="https://youtube.com/@unmaskd.youtube" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-full bg-red-500/10 hover:bg-red-500 hover:text-white border border-red-500/20 text-xs font-bold text-red-400 font-mono transition-all">
+                SUBSCRIBE
+              </a>
+            </div>
+
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Analyzing facts, sharing productivity models, and demystifying healthcare systems. "Unmasked" is Tuhin's creative media footprint, delivering insights at the boundary of health and entrepreneurship.
+            </p>
+          </div>
+
+          <!-- Numbers Statistics -->
+          <div class="grid grid-cols-2 gap-4 mt-8 pt-8 border-t border-white/5">
+            <div>
+              <span class="text-gray-500 text-[10px] font-mono uppercase tracking-widest block">Subscriber Reach</span>
+              <div class="text-3xl font-black text-white font-display mt-1 creator-counter-val" data-target="2500" data-suffix="+">0+</div>
+            </div>
+            <div>
+              <span class="text-gray-500 text-[10px] font-mono uppercase tracking-widest block">Cumulative Views</span>
+              <div class="text-3xl font-black text-white font-display mt-1 creator-counter-val" data-target="150000" data-suffix="+">0+</div>
+            </div>
+            <div class="mt-4">
+              <span class="text-gray-500 text-[10px] font-mono uppercase tracking-widest block">Monthly Impact</span>
+              <div class="text-3xl font-black text-white font-display mt-1 creator-counter-val" data-target="45000" data-suffix="+">0+</div>
+            </div>
+            <div class="mt-4">
+              <span class="text-gray-500 text-[10px] font-mono uppercase tracking-widest block">Video Uploads</span>
+              <div class="text-3xl font-black text-white font-display mt-1 creator-counter-val" data-target="60" data-suffix="+">0+</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dashboard Right Panel: Video Showcase -->
+        <div class="lg:col-span-7 glass-panel p-8 border border-white/5 bg-[#07070a]/70 flex flex-col justify-between">
+          <div class="space-y-4 mb-6">
+            <h4 class="text-lg font-bold text-white font-display flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-red-500"></i> Latest Uploads & Showcases
+            </h4>
+            <p class="text-xs text-gray-500">
+              Interactive video showcase from Tuhin Das's YouTube and Video Editing channels.
+            </p>
+          </div>
+
+          <!-- Responsive video display cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Video 1 -->
+            <div class="rounded-xl overflow-hidden border border-white/5 bg-[#050505] group">
+              <div class="aspect-video relative overflow-hidden bg-white/5">
+                <!-- Fallback background vector indicating video representation -->
+                <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-accent-purple/20 to-accent-blue/20">
+                  <i data-lucide="video" class="w-8 h-8 text-white/20"></i>
+                </div>
+                <!-- Simulated video thumbnail or youtube iframe -->
+                <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed?listType=user_uploads&list=unmaskd.youtube" title="Latest YouTube uploads" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="p-3">
+                <h5 class="text-xs font-bold text-white truncate">Latest Unmasked Podcast & Updates</h5>
+                <p class="text-[10px] text-gray-500 mt-1 font-mono">Channel Upload Stream</p>
+              </div>
+            </div>
+
+            <!-- Video 2 (Mock Portfolio Showcase or generic video layout) -->
+            <div class="rounded-xl overflow-hidden border border-white/5 bg-[#050505] group">
+              <div class="aspect-video relative overflow-hidden bg-white/5">
+                <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-red-600/20 to-transparent">
+                  <a href="https://youtube.com/@unmaskd.youtube" target="_blank" rel="noopener" class="w-12 h-12 rounded-full bg-red-600 hover:bg-red-700 flex items-center justify-center text-white shadow-lg shadow-red-600/30 transition-transform duration-300 group-hover:scale-110">
+                    <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+                  </a>
+                </div>
+                <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 text-[8px] font-mono text-white">
+                  Creator Space
+                </div>
+              </div>
+              <div class="p-3">
+                <h5 class="text-xs font-bold text-white truncate">Visual Editing Portfolio & Reels</h5>
+                <p class="text-[10px] text-gray-500 mt-1 font-mono">View Channel Dashboard</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom bar -->
+          <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-xs">
+            <span class="text-gray-500">Updated: June 2026</span>
+            <a href="https://youtube.com/@unmaskd.youtube" target="_blank" rel="noopener" class="text-accent-cyan hover:text-white transition-colors flex items-center gap-1 font-mono font-bold">
+              Visit Channel <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- TESTIMONIAL SECTION --- -->
+  <section id="testimonials" class="py-24 px-6 lg:px-12 relative">
+    <div class="max-w-7xl mx-auto w-full">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col mb-16 text-center items-center">
+        <span class="text-accent-cyan text-sm font-bold tracking-widest uppercase font-mono mb-2">06 // Professional Reviews</span>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white text-outfit">Testimonials</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-accent-cyan to-accent-blue mt-4 rounded"></div>
+      </div>
+
+      <!-- Testimonial Slider Outer -->
+      <div class="max-w-4xl mx-auto relative px-4 sm:px-12" id="testimonial-slider">
+        
+        <!-- Window slider -->
+        <div class="overflow-hidden w-full relative">
+          <div class="testimonial-track flex w-full transition-transform duration-500">
+            
+            <!-- Slide 1 -->
+            <div class="testimonial-slide w-full flex-shrink-0 px-4">
+              <div class="glass-panel p-8 sm:p-12 border border-white/5 bg-[#07070a]/60 relative text-center sm:text-left">
+                <!-- Quote marks icon -->
+                <i data-lucide="quote" class="absolute top-6 right-6 w-16 h-16 text-white/5 pointer-events-none"></i>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                  <!-- Avatar -->
+                  <div class="w-20 h-20 rounded-full border-2 border-accent-cyan p-1 bg-[#030303] flex-shrink-0 overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-gradient-to-tr from-accent-blue to-accent-cyan flex items-center justify-center text-white font-extrabold text-xl font-display">
+                      AS
+                    </div>
+                  </div>
+                  <!-- Content -->
+                  <div class="space-y-4">
+                    <p class="text-gray-300 italic text-base sm:text-lg leading-relaxed">
+                      "Tuhin's post-production skills completely elevated our brand campaigns. His technical efficiency in video editing and unique creative insights allowed us to reach three times our projected audience engagement metrics."
+                    </p>
+                    <div>
+                      <h4 class="font-bold text-white text-base font-display">Ananya Sen</h4>
+                      <p class="text-xs text-accent-cyan font-mono uppercase tracking-wider">Brand Collaborator & Producer</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-slide w-full flex-shrink-0 px-4">
+              <div class="glass-panel p-8 sm:p-12 border border-white/5 bg-[#07070a]/60 relative text-center sm:text-left">
+                <i data-lucide="quote" class="absolute top-6 right-6 w-16 h-16 text-white/5 pointer-events-none"></i>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                  <div class="w-20 h-20 rounded-full border-2 border-accent-purple p-1 bg-[#030303] flex-shrink-0 overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-gradient-to-tr from-accent-purple to-accent-blue flex items-center justify-center text-white font-extrabold text-xl font-display">
+                      RM
+                    </div>
+                  </div>
+                  <div class="space-y-4">
+                    <p class="text-gray-300 italic text-base sm:text-lg leading-relaxed">
+                      "Pharma Plus has bridged the gap between distribution centers and primary patients in our area. Tuhin's execution methodologies in startup logistics are setting a blueprint for clinical resource delivery."
+                    </p>
+                    <div>
+                      <h4 class="font-bold text-white text-base font-display">Dr. Rajesh K. Mehta</h4>
+                      <p class="text-xs text-accent-purple font-mono uppercase tracking-wider">Pharmacy Advisor & Consultant</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-slide w-full flex-shrink-0 px-4">
+              <div class="glass-panel p-8 sm:p-12 border border-white/5 bg-[#07070a]/60 relative text-center sm:text-left">
+                <i data-lucide="quote" class="absolute top-6 right-6 w-16 h-16 text-white/5 pointer-events-none"></i>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                  <div class="w-20 h-20 rounded-full border-2 border-accent-cyan p-1 bg-[#030303] flex-shrink-0 overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-gradient-to-tr from-accent-cyan to-accent-purple flex items-center justify-center text-white font-extrabold text-xl font-display">
+                      AS
+                    </div>
+                  </div>
+                  <div class="space-y-4">
+                    <p class="text-gray-300 italic text-base sm:text-lg leading-relaxed">
+                      "Unmasked YouTube channel has a structured, scientific approach to explaining productivity frameworks. Tuhin stands out as a creator who focuses on genuine education and actionable hacks."
+                    </p>
+                    <div>
+                      <h4 class="font-bold text-white text-base font-display">Aman Sharma</h4>
+                      <p class="text-xs text-accent-cyan font-mono uppercase tracking-wider">YouTube Content Partner</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Slider Controls Navigation -->
+        <button id="slider-prev" class="absolute left-[-20px] sm:left-[-30px] top-1/2 -translate-y-1/2 w-10 h-10 rounded-full slider-btn flex items-center justify-center text-gray-400 hover:text-white" aria-label="Previous Testimonial">
+          <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <button id="slider-next" class="absolute right-[-20px] sm:right-[-30px] top-1/2 -translate-y-1/2 w-10 h-10 rounded-full slider-btn flex items-center justify-center text-gray-400 hover:text-white" aria-label="Next Testimonial">
+          <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+        
+        <!-- Slider Dots -->
+        <div id="slider-dots" class="flex justify-center items-center gap-2 mt-8"></div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- CONTACT SECTION --- -->
+  <section id="contact" class="py-24 px-6 lg:px-12 relative overflow-hidden bg-white/[0.01]">
+    <!-- Vector grids -->
+    <div class="absolute right-[-10vw] bottom-0 w-[40vw] h-[40vw] rounded-full bg-accent-cyan/5 filter blur-3xl -z-10 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto w-full">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col mb-16 text-center items-center">
+        <span class="text-accent-cyan text-sm font-bold tracking-widest uppercase font-mono mb-2">07 // Connect & Engage</span>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white text-outfit">Start a Conversation</h2>
+        <div class="h-1 w-20 bg-gradient-to-r from-accent-cyan to-accent-blue mt-4 rounded"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch mt-8">
+        
+        <!-- Contact Information Area (Left) -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-8 contact-info-panel">
+          <div class="space-y-6">
+            <h3 class="text-3xl font-extrabold text-white font-display leading-tight">Let's create impact together</h3>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+              Whether you are looking to collaborate on a pharmacy tech project, require premium video production capabilities, want content strategies, or have a general inquiry, drop a line.
+            </p>
+          </div>
+
+          <!-- Specific Channels -->
+          <div class="space-y-4">
+            
+            <!-- Email Item -->
+            <div class="flex items-center gap-4 glass-panel p-5 border border-white/5 bg-[#050508]/50">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-accent-cyan flex-shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-gray-500 text-[10px] font-mono uppercase tracking-widest">Direct Email</p>
+                <a href="mailto:tuhindasofficial28@gmail.com" class="text-white hover:text-accent-cyan transition-colors font-bold text-sm sm:text-base font-mono">
+                  tuhindasofficial28@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <!-- Social Links Panel -->
+            <div class="grid grid-cols-3 gap-4">
+              <a href="https://www.linkedin.com/in/tuhin-das-43036b403" target="_blank" rel="noopener" class="glass-panel py-4 flex flex-col items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-400/20 text-center gap-1 bg-[#050508]/50">
+                <i data-lucide="linkedin" class="w-5 h-5 text-blue-400"></i>
+                <span class="text-[9px] font-bold font-mono tracking-widest uppercase mt-1">LinkedIn</span>
+              </a>
+              <a href="https://www.instagram.com/myself.tuhin_official" target="_blank" rel="noopener" class="glass-panel py-4 flex flex-col items-center justify-center text-gray-400 hover:text-pink-500 hover:border-pink-500/20 text-center gap-1 bg-[#050508]/50">
+                <i data-lucide="instagram" class="w-5 h-5 text-pink-500"></i>
+                <span class="text-[9px] font-bold font-mono tracking-widest uppercase mt-1">Instagram</span>
+              </a>
+              <a href="https://youtube.com/@unmaskd.youtube" target="_blank" rel="noopener" class="glass-panel py-4 flex flex-col items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500/20 text-center gap-1 bg-[#050508]/50">
+                <i data-lucide="youtube" class="w-5 h-5 text-red-500"></i>
+                <span class="text-[9px] font-bold font-mono tracking-widest uppercase mt-1">YouTube</span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Bottom statement -->
+          <div class="text-xs text-gray-500 italic">
+            "Every challenge carries an opportunity to create value for others."
+          </div>
+        </div>
+
+        <!-- Contact Form Area (Right) -->
+        <div class="lg:col-span-7 z-10 contact-form-panel">
+          <div class="glass-panel p-8 sm:p-10 border border-white/5 bg-[#050508]/50 relative">
+            <h4 class="text-xl font-bold text-white mb-6 font-display">Transmission Protocol</h4>
+            
+            <form id="contact-form" class="space-y-5">
+              <!-- Honeypot Field for Spam Protection -->
+              <input type="text" id="form-honeypot" name="honeypot" class="hidden" autocomplete="off">
+
+              <!-- Name & Email (2 columns on tablet/desktop) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col space-y-2">
+                  <label for="form-name" class="text-xs text-gray-400 font-mono uppercase">Full Name <span class="text-accent-cyan">*</span></label>
+                  <input type="text" id="form-name" placeholder="John Doe" required class="contact-input">
+                </div>
+                <div class="flex flex-col space-y-2">
+                  <label for="form-email" class="text-xs text-gray-400 font-mono uppercase">Email Address <span class="text-accent-cyan">*</span></label>
+                  <input type="email" id="form-email" placeholder="john@example.com" required class="contact-input">
+                </div>
+              </div>
+
+              <!-- Phone & Subject -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col space-y-2">
+                  <label for="form-phone" class="text-xs text-gray-400 font-mono uppercase">Phone Number</label>
+                  <input type="tel" id="form-phone" placeholder="+91 98765 43210" class="contact-input">
+                </div>
+                <div class="flex flex-col space-y-2">
+                  <label for="form-subject" class="text-xs text-gray-400 font-mono uppercase">Subject</label>
+                  <input type="text" id="form-subject" placeholder="Project Inquiry" class="contact-input">
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="flex flex-col space-y-2">
+                <label for="form-message" class="text-xs text-gray-400 font-mono uppercase">Message <span class="text-accent-cyan">*</span></label>
+                <textarea id="form-message" rows="5" placeholder="Write details about your project or collaboration proposal..." required class="contact-input resize-none"></textarea>
+              </div>
+
+              <!-- Spam protection checkbox -->
+              <div class="flex items-center gap-3 py-2">
+                <input type="checkbox" id="spam-protect" class="w-4 h-4 rounded border-white/5 bg-[#030303] text-accent-cyan focus:ring-accent-cyan accent-cyan-500">
+                <label for="spam-protect" class="text-xs text-gray-400 select-none">
+                  I verify that this is a manual, non-automated message submission.
+                </label>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" id="submit-btn" class="w-full btn-premium btn-primary-glow py-4 text-xs tracking-widest uppercase font-bold flex items-center justify-center gap-2">
+                <!-- loading spinner (hidden initially) -->
+                <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white hidden btn-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span id="submit-btn-text">Send Transmission</span>
+              </button>
+
+            </form>
+
+            <!-- Success Overlay Modal -->
+            <div id="contact-success" class="hidden absolute inset-0 bg-[#030303]/95 z-20 flex-col items-center justify-center p-8 text-center rounded-2xl">
+              <div class="overlay-card space-y-6">
+                <div class="w-16 h-16 rounded-full bg-cyan-400/10 text-cyan-400 flex items-center justify-center mx-auto border border-cyan-400/20">
+                  <i data-lucide="check-circle" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-2">
+                  <h5 class="text-2xl font-bold text-white font-display">Transmission Complete</h5>
+                  <p class="text-xs text-gray-400 max-w-sm mx-auto">
+                    Your message details have been securely sent. Tuhin will get in touch with you shortly.
+                  </p>
+                </div>
+                <!-- Notice shown during simulation fallback -->
+                <p id="simulation-notice" class="hidden text-[10px] text-gray-500 bg-white/5 p-3 rounded-md max-w-xs mx-auto leading-normal">
+                  <strong>Demo Simulator Notice:</strong> EmailJS configuration template placeholder was triggered. Your form inputs were validated successfully.
+                </p>
+                <button class="close-overlay btn-premium btn-secondary-glow px-6 py-2.5 text-xs uppercase font-bold">
+                  Close Window
+                </button>
+              </div>
+            </div>
+
+            <!-- Error Overlay Modal -->
+            <div id="contact-error" class="hidden absolute inset-0 bg-[#030303]/95 z-20 flex-col items-center justify-center p-8 text-center rounded-2xl">
+              <div class="overlay-card space-y-6">
+                <div class="w-16 h-16 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto border border-red-500/20">
+                  <i data-lucide="alert-octagon" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-2">
+                  <h5 class="text-2xl font-bold text-white font-display">Transmission Blocked</h5>
+                  <p id="error-message-text" class="text-xs text-gray-400 max-w-sm mx-auto">
+                    A validation error has occurred. Please confirm inputs.
+                  </p>
+                </div>
+                <button class="close-overlay btn-premium btn-secondary-glow px-6 py-2.5 text-xs uppercase font-bold">
+                  Return to Form
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- FOOTER --- -->
+  <footer class="border-t border-white/5 py-12 px-6 lg:px-12 bg-[#020203] relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      
+      <!-- Left Column: Branding and motivation -->
+      <div class="text-center md:text-left space-y-3">
+        <h4 class="text-lg font-bold text-white font-display tracking-wider">TUHIN DAS</h4>
+        <p class="text-xs text-gray-500 max-w-sm">
+          "Building Impact Through Healthcare, Innovation and Creativity."
+        </p>
+      </div>
+
+      <!-- Center Column: Navigation -->
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-400 font-mono">
+        <a href="#about" class="hover:text-accent-cyan transition-colors">About</a>
+        <a href="#education" class="hover:text-accent-cyan transition-colors">Education</a>
+        <a href="#pharma-plus" class="hover:text-accent-cyan transition-colors">Pharma Plus</a>
+        <a href="#services" class="hover:text-accent-cyan transition-colors">Services</a>
+        <a href="#creator" class="hover:text-accent-cyan transition-colors">Creator</a>
+        <a href="#contact" class="hover:text-accent-cyan transition-colors">Contact</a>
+      </div>
+
+      <!-- Right Column: Copyright and socials -->
+      <div class="flex flex-col items-center md:items-end gap-3">
+        <div class="flex items-center gap-4">
+          <a href="https://www.linkedin.com/in/tuhin-das-43036b403" target="_blank" rel="noopener" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-400/30 hover:shadow-lg hover:shadow-blue-400/10 transition-all duration-300" aria-label="LinkedIn Profile">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <a href="https://www.instagram.com/myself.tuhin_official" target="_blank" rel="noopener" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-pink-500 hover:border-pink-500/30 hover:shadow-lg hover:shadow-pink-500/10 transition-all duration-300" aria-label="Instagram Profile">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="https://youtube.com/@unmaskd.youtube" target="_blank" rel="noopener" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500/30 hover:shadow-lg hover:shadow-red-500/10 transition-all duration-300" aria-label="YouTube Channel">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+          </a>
+        </div>
+        <p class="text-[10px] text-gray-600 font-mono">
+          &copy; 2026 Tuhin Das. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- --- BACK TO TOP BUTTON --- -->
+  <button id="back-to-top" class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-white border border-white/5 hover:border-accent-cyan/30" aria-label="Scroll back to top">
+    <i data-lucide="chevron-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- --- LIBRARIES IMPORT CDN --- -->
+  <!-- Three.js (WebGL 3D engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+  
+  <!-- GSAP core & ScrollTrigger (Cinematic Scroll animations) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js" crossorigin="anonymous"></script>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" crossorigin="anonymous"></script>
+
+  <!-- Main JS file -->
+  <script src="app.js"></script>
+</body>
+</html>
